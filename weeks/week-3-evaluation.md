@@ -1,16 +1,22 @@
+<div align="center">
+
 # Week 3: Evaluation — Knowing When Your AI System Is Lying
 
-> **Time:** 8-10 hours  
-> **Format:** Reading + designing (zero coding)  
-> **Core question:** How do you PROVE to a client that your AI system works reliably?
+![Time](https://img.shields.io/badge/Time-8--10_hours-blue?style=for-the-badge)
+![Format](https://img.shields.io/badge/Format-Reading_+_Designing-green?style=for-the-badge)
+![Coding](https://img.shields.io/badge/Coding-None-lightgrey?style=for-the-badge)
+
+**Core question:** How do you PROVE to a client that your AI system works reliably?
+
+</div>
 
 ---
 
 ## Why This Matters
 
-Every demo works. Every PoC impresses. Then it hits production and hallucinate patient data, misclassifies fraud, or gives confidently wrong career advice. The difference between an engineer who demos AI and an FDE who deploys AI is **evaluation design**.
+Every demo works. Every PoC impresses. Then it hits production and hallucinates patient data, misclassifies fraud, or gives confidently wrong career advice. The difference between an engineer who demos AI and an FDE who deploys AI is **evaluation design**.
 
-You don't need to learn the Ragas API (Claude Code writes that). You need to understand what to measure, why, and what "good enough" means.
+You do not need to learn the Ragas API (Claude Code writes that). You need to understand what to measure, why, and what "good enough" means.
 
 ---
 
@@ -18,44 +24,38 @@ You don't need to learn the Ragas API (Claude Code writes that). You need to und
 
 ### Required Reading
 
-1. **Hamel Husain: Your AI Product Needs Evals**
-   - Link: https://hamel.dev/blog/posts/evals/
-   - Time: ~45 min
-   - THE definitive article on LLM evaluation. Read this first.
-   - Key takeaways:
-     - Evals are not optional — they're the foundation of iterating on AI products
-     - Start with manual evals (human review), then automate
-     - Your eval set should represent real production queries, not synthetic ones
-
-2. **Anthropic: Evaluating AI Models**
-   - Link: https://docs.anthropic.com/en/docs/build-with-claude/develop-tests
-   - Time: ~20 min
-   - How to design test cases for LLM-powered systems
-
-3. **Jason Wei (Google): What Makes Good Evals**
-   - Link: https://www.jasonwei.net/blog/evals
-   - Time: ~20 min
-   - Key insight: Bad evals are worse than no evals — they give false confidence
+| # | Resource | Time | Key Takeaway |
+|:-:|:---------|:----:|:-------------|
+| 1 | [Hamel Husain: Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) | ~45 min | THE definitive article on LLM evaluation. Evals are the foundation of iterating on AI products. Start manual, then automate. |
+| 2 | [Anthropic: Evaluating AI Models](https://docs.anthropic.com/en/docs/build-with-claude/develop-tests) | ~20 min | How to design test cases for LLM-powered systems |
+| 3 | [Jason Wei: What Makes Good Evals](https://www.jasonwei.net/blog/evals) | ~20 min | Bad evals are worse than no evals — they give false confidence |
 
 ### The Eval Hierarchy
 
 ```
 Level 1: Vibes ("it seems to work")
-    ↓ ← Most people stop here. Don't.
+    |
+    v   <-- Most people stop here. Don't.
 Level 2: Manual Review (human judges sample outputs)
-    ↓
+    |
+    v
 Level 3: Automated Metrics (BLEU, ROUGE, exact match)
-    ↓
+    |
+    v
 Level 4: LLM-as-Judge (use a stronger model to evaluate a weaker one)
-    ↓
+    |
+    v
 Level 5: Domain-Expert Evaluation (SMEs rate on rubrics)
-    ↓
+    |
+    v
 Level 6: A/B Testing in Production (real user behavior as signal)
-    ↓
+    |
+    v
 Level 7: Continuous Monitoring (eval metrics tracked over time, regressions caught)
 ```
 
-For most Finarb client deployments, you need at least Level 4 before go-live, and Level 7 after.
+> [!IMPORTANT]
+> For most Finarb client deployments, you need at least **Level 4** before go-live, and **Level 7** after.
 
 ---
 
@@ -63,28 +63,23 @@ For most Finarb client deployments, you need at least Level 4 before go-live, an
 
 ### Required Reading
 
-4. **Ragas Documentation: Metrics**
-   - Link: https://docs.ragas.io/en/stable/concepts/metrics/
-   - Time: ~30 min
-   - Read for understanding the CONCEPTS, not the API calls
+| # | Resource | Time | Key Takeaway |
+|:-:|:---------|:----:|:-------------|
+| 4 | [Ragas: Metrics Documentation](https://docs.ragas.io/en/stable/concepts/metrics/) | ~30 min | Read for understanding the CONCEPTS, not the API calls |
+| 5 | [LangChain: Evaluating RAG Pipelines](https://python.langchain.com/docs/tutorials/rag/#evaluation) | ~20 min | Practical eval patterns for retrieval systems |
 
-5. **LangChain: Evaluating RAG Pipelines**
-   - Link: https://python.langchain.com/docs/tutorials/rag/#evaluation
-   - Time: ~20 min
+### RAG Metrics in Plain English
 
-### RAG Metrics Explained (Plain English)
-
-| Metric | What It Measures | Plain English | When It's Low |
-|--------|-----------------|---------------|---------------|
+| Metric | What It Measures | Plain English | When It Is Low |
+|:-------|:-----------------|:--------------|:---------------|
 | **Faithfulness** | Does the answer only use info from retrieved docs? | "Is the model making stuff up or sticking to the sources?" | Model is hallucinating — adding info not in the retrieved context |
 | **Answer Relevancy** | Does the answer address the question? | "Did it actually answer what was asked?" | Model is going off-topic or giving generic responses |
 | **Context Precision** | Are the retrieved docs actually relevant? | "Did the retriever find the right stuff?" | Retriever is pulling irrelevant documents — chunking/embedding problem |
-| **Context Recall** | Did the retriever find ALL relevant docs? | "Did we miss any important sources?" | Relevant docs exist but weren't retrieved — need better search |
+| **Context Recall** | Did the retriever find ALL relevant docs? | "Did we miss any important sources?" | Relevant docs exist but were not retrieved — need better search |
 | **Answer Correctness** | Is the final answer factually correct? | "Is the answer actually right?" | End-to-end failure — could be retrieval, generation, or both |
 
-### Key Insight
-
-**You evaluate the retriever and the generator SEPARATELY.** If your answer is wrong, you need to know: did it retrieve the wrong docs (retriever problem) or did it have the right docs but generated a wrong answer anyway (generator problem)? These have completely different fixes.
+> [!TIP]
+> **Evaluate the retriever and the generator SEPARATELY.** If your answer is wrong, you need to know: did it retrieve the wrong docs (retriever problem) or did it have the right docs but generated a wrong answer anyway (generator problem)? These have completely different fixes.
 
 ---
 
@@ -92,25 +87,17 @@ For most Finarb client deployments, you need at least Level 4 before go-live, an
 
 ### Required Reading
 
-6. **Anthropic Cookbook: Evaluation Patterns**
-   - Link: https://github.com/anthropics/anthropic-cookbook
-   - Time: ~30 min (search for eval-related notebooks)
-
-7. **Shreya Shankar: Rethinking LLM Evaluation**
-   - Link: https://shreya-shankar.com/
-   - Time: ~30 min (read 2-3 relevant blog posts)
-   - Key insight: LLM-as-judge is powerful but has systematic biases (verbosity bias, position bias, self-preference bias)
-
-8. **Braintrust AI Blog**
-   - Link: https://www.braintrustdata.com/blog
-   - Time: ~20 min (read 2-3 recent posts)
-   - Practical eval patterns from a company built around this problem
+| # | Resource | Time | Key Takeaway |
+|:-:|:---------|:----:|:-------------|
+| 6 | [Anthropic Cookbook: Evaluation Patterns](https://github.com/anthropics/anthropic-cookbook) | ~30 min | Search for eval-related notebooks |
+| 7 | [Shreya Shankar: Rethinking LLM Evaluation](https://shreya-shankar.com/) | ~30 min | LLM-as-judge is powerful but has systematic biases (verbosity, position, self-preference) |
+| 8 | [Braintrust AI Blog](https://www.braintrustdata.com/blog) | ~20 min | Practical eval patterns from a company built around this problem |
 
 ### LLM-as-Judge Design Pattern
 
 ```
 System Prompt for Judge:
-"You are an expert evaluator. Given a question, retrieved context, 
+"You are an expert evaluator. Given a question, retrieved context,
 and generated answer, rate the answer on:
 1. Faithfulness (1-5): Does it only use info from the context?
 2. Completeness (1-5): Does it fully answer the question?
@@ -130,11 +117,11 @@ Key design decisions:
 ### Pitfalls of LLM-as-Judge
 
 | Bias | What Happens | Mitigation |
-|------|-------------|------------|
-| Verbosity bias | Longer answers get higher scores | Include "conciseness" as a criterion |
-| Position bias | First option in a comparison is favored | Randomize option order |
-| Self-preference | Model prefers outputs from the same model family | Use a different model family as judge |
-| Sycophancy | Judge agrees with the answer being evaluated | Give the judge explicit permission to be critical |
+|:-----|:-------------|:-----------|
+| **Verbosity bias** | Longer answers get higher scores | Include "conciseness" as a criterion |
+| **Position bias** | First option in a comparison is favored | Randomize option order |
+| **Self-preference** | Model prefers outputs from the same model family | Use a different model family as judge |
+| **Sycophancy** | Judge agrees with the answer being evaluated | Give the judge explicit permission to be critical |
 
 ---
 
@@ -142,18 +129,21 @@ Key design decisions:
 
 ### Deliverable: Evaluation Plan for FutureProof.ai
 
-Write a 2-page evaluation plan for FutureProof.ai (AI career risk assessment tool). Use this template:
+Write a 2-page evaluation plan for FutureProof.ai (AI career risk assessment tool).
+
+<details>
+<summary><strong>Template</strong></summary>
 
 ```markdown
 # Evaluation Plan: FutureProof.ai
 
-## 1. What We're Evaluating
+## 1. What We Are Evaluating
 - Input: Job title + optional context
 - Output: AI replacement risk score (0-100) + reasoning + upskilling recommendations
 
 ## 2. Ground Truth Strategy
 - How do you define "correct" for a career risk score?
-- What's your source of truth? (BLS data? Expert panel? Historical automation data?)
+- What is your source of truth? (BLS data? Expert panel? Historical automation data?)
 - How do you handle subjectivity? (reasonable people might disagree on risk scores)
 
 ## 3. Eval Dataset
@@ -177,7 +167,7 @@ Write a 2-page evaluation plan for FutureProof.ai (AI career risk assessment too
 
 ## 7. Regression Testing
 - How do you catch regressions when you update prompts?
-- What's your test suite?
+- What is your test suite?
 - CI/CD integration plan?
 
 ## 8. Production Monitoring
@@ -185,6 +175,8 @@ Write a 2-page evaluation plan for FutureProof.ai (AI career risk assessment too
 - What triggers an alert?
 - How often do you re-run evals on production traffic?
 ```
+
+</details>
 
 ---
 
@@ -195,13 +187,18 @@ Write a 2-page evaluation plan for FutureProof.ai (AI career risk assessment too
 - [ ] Understand LLM-as-judge pattern including its biases
 - [ ] Can distinguish retriever failures from generator failures
 - [ ] Wrote FutureProof.ai evaluation plan
-- [ ] Understand the eval hierarchy (vibes → continuous monitoring)
+- [ ] Understand the eval hierarchy (vibes to continuous monitoring)
 
 ---
 
-## Additional Resources (Optional)
+<details>
+<summary><strong>Additional Resources (Optional)</strong></summary>
 
-- Confident AI: DeepEval documentation — https://docs.confident-ai.com/
-- EleutherAI: LM Evaluation Harness — https://github.com/EleutherAI/lm-evaluation-harness
-- LMSYS Chatbot Arena (how models are compared) — https://chat.lmsys.org/
-- Hamel Husain: Creating a LLM-as-Judge That Drives Real Improvement — https://hamel.dev/blog/posts/llm-judge/
+| Resource | Link |
+|:---------|:-----|
+| Confident AI: DeepEval documentation | https://docs.confident-ai.com/ |
+| EleutherAI: LM Evaluation Harness | https://github.com/EleutherAI/lm-evaluation-harness |
+| LMSYS Chatbot Arena | https://chat.lmsys.org/ |
+| Hamel Husain: Creating a LLM-as-Judge That Drives Real Improvement | https://hamel.dev/blog/posts/llm-judge/ |
+
+</details>
