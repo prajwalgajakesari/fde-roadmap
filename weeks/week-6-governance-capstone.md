@@ -1,43 +1,36 @@
+<div align="center">
+
 # Week 6: AI Governance Skim + Ship Your Capstone
 
-> **Time:** 12-15 hours  
-> **Format:** Half-day reading, then BUILD  
-> **Core question:** Can you ship a real AI product applying everything from Weeks 1-5?
+![Time](https://img.shields.io/badge/Time-12--15_hours-blue?style=for-the-badge)
+![Format](https://img.shields.io/badge/Format-Reading_+_Building-green?style=for-the-badge)
+![Coding](https://img.shields.io/badge/Coding-Yes_(Capstone)-orange?style=for-the-badge)
+
+**Core question:** Can you ship a real AI product applying everything from Weeks 1-5?
+
+</div>
 
 ---
 
-## Day 1 (Half Day): AI Governance & Ethics
+## Day 1 (Half Day): AI Governance and Ethics
 
 ### Why Skim This
 
-You don't need to be a lawyer. You need to know enough to tell a Finarb client: "This AI system would be classified as high-risk under the EU AI Act — here's what that means for your compliance." That's a competitive advantage, not a certification requirement.
+You do not need to be a lawyer. You need to know enough to tell a Finarb client: "This AI system would be classified as high-risk under the EU AI Act — here is what that means for your compliance." That is a competitive advantage, not a certification requirement.
 
 ### Required Reading (3 hours max)
 
-1. **EU AI Act — Risk Categories**
-   - Link: https://artificialintelligenceact.eu/
-   - Time: ~45 min (skim the risk classification system)
-   - Key takeaway: AI systems are classified as Unacceptable / High-Risk / Limited / Minimal risk. Healthcare, employment, financial services are typically high-risk. High-risk requires documentation, human oversight, and conformity assessments.
-
-2. **NIST AI Risk Management Framework**
-   - Link: https://www.nist.gov/artificial-intelligence
-   - Time: ~30 min (read the overview, not the full 50-page doc)
-   - Key takeaway: Four functions — GOVERN, MAP, MEASURE, MANAGE. It's a framework for organizations to manage AI risks systematically.
-
-3. **India's Digital Personal Data Protection Act (DPDPA) 2023**
-   - Link: https://www.meity.gov.in/digital-personal-data-protection-act-2023
-   - Time: ~30 min
-   - Key takeaway: Directly relevant for MotoGenie (RC verification = vehicle owner PII) and any Finarb client handling Indian user data. Consent requirements, data localization, right to erasure.
-
-4. **Google: Responsible AI Practices**
-   - Link: https://ai.google/responsibility/responsible-ai-practices/
-   - Time: ~20 min
-   - Key takeaway: Practical checklist-style guidance for building responsible AI systems
+| # | Resource | Time | Key Takeaway |
+|:-:|:---------|:----:|:-------------|
+| 1 | [EU AI Act — Risk Categories](https://artificialintelligenceact.eu/) | ~45 min | AI systems classified as Unacceptable / High-Risk / Limited / Minimal. Healthcare, employment, financial services are typically high-risk. |
+| 2 | [NIST AI Risk Management Framework](https://www.nist.gov/artificial-intelligence) | ~30 min | Four functions — GOVERN, MAP, MEASURE, MANAGE. Framework for organizations to manage AI risks systematically. |
+| 3 | [India DPDPA 2023](https://www.meity.gov.in/digital-personal-data-protection-act-2023) | ~30 min | Directly relevant for MotoGenie (RC verification = vehicle owner PII) and Finarb clients handling Indian user data. |
+| 4 | [Google: Responsible AI Practices](https://ai.google/responsibility/responsible-ai-practices/) | ~20 min | Practical checklist-style guidance for building responsible AI systems |
 
 ### Governance Cheat Sheet
 
 | Regulation | Scope | Key Requirement | Relevant For |
-|-----------|-------|-----------------|--------------|
+|:-----------|:------|:----------------|:-------------|
 | **EU AI Act** | Any AI sold/used in EU | Risk classification + compliance docs for high-risk | Finarb clients with EU operations |
 | **NIST AI RMF** | US organizations (voluntary) | Risk management framework | Finarb US clients, MNCs |
 | **India DPDPA** | Any entity processing Indian user data | Consent, purpose limitation, data erasure | MotoGenie, all Finarb Indian clients |
@@ -48,13 +41,15 @@ You don't need to be a lawyer. You need to know enough to tell a Finarb client: 
 
 ## Day 2-7: Ship FutureProof.ai
 
-### The Capstone
-
-FutureProof.ai is your FDE portfolio piece. A real product, deployed, with evaluation, monitoring, and business justification. Apply everything from Weeks 1-5:
+> [!IMPORTANT]
+> FutureProof.ai is your FDE portfolio piece. A real product, deployed, with evaluation, monitoring, and business justification. Apply everything from Weeks 1-5.
 
 ### Pre-Build: Architecture Decision (Week 1 Thinking)
 
 Before writing any code, answer these questions in a `DECISIONS.md` file:
+
+<details>
+<summary><strong>DECISIONS.md Template</strong></summary>
 
 ```markdown
 # FutureProof.ai — Architecture Decisions
@@ -77,18 +72,20 @@ Before writing any code, answer these questions in a `DECISIONS.md` file:
 ## Decision 4: Caching strategy?
 - What can be cached? [Common job titles, repeated queries]
 - Expected cache hit rate: [X%]
-- Monthly savings: [₹X]
+- Monthly savings: [amount]
 ```
+
+</details>
 
 ### Build Phase: Use Claude Code
 
-The entire implementation should be AI-assisted. You're the architect, Claude Code is the builder.
+The entire implementation should be AI-assisted. You are the architect, Claude Code is the builder.
 
 **Stack (from your PRD):** Next.js + Claude API + Upstash Redis
 
 **What to build:**
 1. Landing page (use Pyramid Principle for copy)
-2. Job title input → Risk score + reasoning + recommendations
+2. Job title input producing risk score + reasoning + recommendations
 3. Redis caching for repeated queries
 4. Basic monitoring (log each request with latency, tokens, cost)
 5. Error handling (what if API is down? what if input is gibberish?)
@@ -100,15 +97,15 @@ Create an `EVALUATION.md`:
 - Run them through the system
 - Score each output manually on a rubric
 - Calculate accuracy, faithfulness, and relevance
-- Document what works and what doesn't
+- Document what works and what does not
 
 ### Post-Build: Monitoring Design (Week 4 Thinking)
 
 Create a `MONITORING.md`:
 - What metrics are tracked?
 - What are the alert thresholds?
-- What's the monthly cost budget?
-- What's the fallback if Claude API goes down?
+- What is the monthly cost budget?
+- What is the fallback if Claude API goes down?
 
 ### Post-Build: Business Justification (Week 5 Thinking)
 
@@ -122,10 +119,11 @@ Create a `BUSINESS_CASE.md`:
 
 ## Final Deliverables
 
-By end of Week 6, you should have:
+> [!NOTE]
+> This portfolio — 10 artifacts from 6 weeks of work — demonstrates more FDE capability than any certificate.
 
-| Deliverable | Source Week | What It Proves |
-|-------------|-----------|----------------|
+| Deliverable | Source | What It Proves |
+|:------------|:------:|:---------------|
 | 3 AI Approach Recommendations | Week 1 | You can assess problems and pick the right pattern |
 | Debugging scenarios analysis | Week 2 | You understand transformer mechanics intuitively |
 | FutureProof.ai Evaluation Plan | Week 3 | You can design rigorous eval systems |
@@ -136,8 +134,6 @@ By end of Week 6, you should have:
 | EVALUATION.md | Week 6 | You validate your own system |
 | MONITORING.md | Week 6 | You plan for production reality |
 | BUSINESS_CASE.md | Week 6 | You justify AI investments to stakeholders |
-
-**This portfolio — 10 artifacts from 6 weeks of work — demonstrates more FDE capability than any certificate.**
 
 ---
 
@@ -155,10 +151,10 @@ By end of Week 6, you should have:
 
 ---
 
-## What's Next After 6 Weeks
+## What Comes Next
 
 1. **Keep shipping.** MotoGenie, motostudio.app, Finarb client projects — each one adds to your portfolio
 2. **Read incident reports.** Subscribe to HN threads, follow Shreya Shankar, Hamel Husain, Eugene Yan
-3. **Complete CCA Foundations.** You're already 65-70% ready — close the gaps
+3. **Complete CCA Foundations.** You are already 65-70% ready — close the gaps
 4. **Position Finarb.** Your AI Transformation Assessment template becomes a sales tool
 5. **Share what you learn.** Blog posts, LinkedIn, Claude Community Ambassador content
